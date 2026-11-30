@@ -2,8 +2,6 @@ import weechat
 import socket
 import re
 
-
-
 # Telnet Protocol Constants (RFC 854)
 IAC  = 255  # 0xFF: Interpret As Command
 DONT = 254  # 0xFE
@@ -13,6 +11,13 @@ WILL = 251  # 0xFB
 SB   = 250  # 0xFA: Subnegotiation Begin
 GA   = 249  # 0xF9: Go Ahead (common MUD prompt marker)
 SE   = 240  # 0xF0: Subnegotiation End
+
+# Register the WeeChat script
+SCRIPT_NAME = "mud_irc"
+SCRIPT_AUTHOR = "JefrenDraehd"
+SCRIPT_VERSION = "1.0"
+SCRIPT_LICENSE = "GPL3"
+SCRIPT_DESC = "Connects directly to a MUD and translates ANSI colors to IRC/WeeChat format"
 
 # Buffer to hold incomplete Telnet sequences across TCP chunks
 telnet_buffer = bytearray()
@@ -85,18 +90,6 @@ def process_telnet_bytes(raw_bytes, sock):
     # Keep any trailing incomplete IAC sequence for the next read callback
     del telnet_buffer[:i]
     return bytes(clean_output)
-
-
-
-
-
-
-# Register the WeeChat script
-SCRIPT_NAME = "mud_irc"
-SCRIPT_AUTHOR = "AI"
-SCRIPT_VERSION = "1.0"
-SCRIPT_LICENSE = "GPL3"
-SCRIPT_DESC = "Connects directly to a MUD and translates ANSI colors to IRC/WeeChat format"
 
 if weechat.register(SCRIPT_NAME, SCRIPT_AUTHOR, SCRIPT_VERSION, SCRIPT_LICENSE, SCRIPT_DESC, "", ""):
     # Global state to keep track of the socket, hook, and buffer
