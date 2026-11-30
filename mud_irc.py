@@ -225,7 +225,7 @@ if weechat.register(SCRIPT_NAME, SCRIPT_AUTHOR, SCRIPT_VERSION, SCRIPT_LICENSE, 
             # Hook the socket file descriptor directly into WeeChat's main event loop
             fd_hook = weechat.hook_fd(mud_sock.fileno(), 1, 0, 0, "mud_read_cb", "")
             weechat.prnt(mud_buffer, "Connected successfully!")
-            weechat.buffer_switch_to(mud_buffer)
+            weechat.buffer_set(mud_buffer, "display", "1")
         except Exception as e:
             weechat.prnt(mud_buffer, f"Connection failed: {e}")
             
