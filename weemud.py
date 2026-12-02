@@ -13,7 +13,7 @@ GA   = 249  # 0xF9: Go Ahead (common MUD prompt marker)
 SE   = 240  # 0xF0: Subnegotiation End
 
 # Register the WeeChat script
-SCRIPT_NAME = "mud_irc"
+SCRIPT_NAME = "weemud"
 SCRIPT_AUTHOR = "JefrenDraehd"
 SCRIPT_VERSION = "1.0"
 SCRIPT_LICENSE = "GPL3"
